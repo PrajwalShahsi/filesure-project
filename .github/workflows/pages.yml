@@ -1,0 +1,62 @@
+name: Publish company story
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v4
+      - name: Check public access without credentials
+        env:
+          SITE: ${{ steps.pages.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          fetch() {
+            curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 5 \
+              --max-time 30 --write-out "%{http_code} %{url_effective}\n" --output "$2" "$1"
+          }
+          fetch "https://github.com/$GITHUB_REPOSITORY" repository.html
+          grep -Fq "$GITHUB_REPOSITORY" repository.html
+          grep -Fq "package.json" repository.html
+          fetch "${SITE%/}/" site.html
+          grep -Fq "Company story · FileSure" site.html
+          fetch "${SITE%/}/filings.json" filings.json
+          node -e "const data = require('./filings.json'); if (!data.company || !data.filings.length) process.exit(1)"
