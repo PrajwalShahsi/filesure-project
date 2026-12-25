@@ -1,6 +1,6 @@
 # FileSure · A company’s story
 
-[Open the live report](https://prajwalshahsi.github.io/filesure-company-story/) · [Read the Codex conversation](ai-chats/codex.md)
+[Open the live report](https://prajwalshahsi.github.io/filesure-project/) · [Read the Codex conversation](ai-chats/codex.md)
 
 A one-page financial history of Tarangini Packaging Private Limited. The company and all figures are fictional. The supplied fixture is preserved in [public/filings.json](public/filings.json).
 
