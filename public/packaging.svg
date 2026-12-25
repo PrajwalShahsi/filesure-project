@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 206" fill="none">
+  <defs>
+    <pattern id="lines" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(30)">
+      <path stroke="#7095dd" stroke-width=".7" d="M0 0v4"/>
+    </pattern>
+    <g id="tick" stroke="#8ca9df"><path d="M-4 0h8M0-4v8"/></g>
+    <g id="barcode" stroke="#4166a5">
+      <path d="M0 0v11m3-11v11m2-11v11m2-11v11m5-11v11m3-11v11m2-11v11m4-11v11m2-11v11"/>
+      <path stroke-width="2" d="M9 0v11m10-11v11"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#ccdbf6" stroke-width="1" stroke-dasharray="3 5">
+      <path d="m13 126 138 67m-115-92 193 94M95 74l245 113M20 158l246-120M74 189 344 58M195 199l157-76M40 85l143-70 156 76-143 70z"/>
+      <path d="M52 87v64M185 7v191M320 40v111M282 12v84M80 53v116"/>
+    </g>
+    <use href="#tick" x="53" y="151"/><use href="#tick" x="80" y="66"/>
+    <use href="#tick" x="282" y="40"/><use href="#tick" x="320" y="138"/>
+    <path fill="#e7effe" d="m47 132 124-61 148 71-128 61z"/>
+    <g stroke="#547dca" stroke-width="1.3">
+      <path fill="#e9f1ff" d="m179 46 57-28 57 28v81l-57 28-57-28z"/>
+      <path fill="#c8dcff" d="m236 74 57-28v81l-57 28z"/>
+      <path fill="#fafcff" d="m179 46 57-28 57 28-57 28z"/>
+      <path fill="#85a9f0" d="m203 34 10-5 57 28v21l-10 5V62z"/>
+      <path d="m260 62 10-5M236 74v81"/>
+      <path fill="#eff5ff" d="m273 79 14-7v24l-14 7z"/>
+      <path d="m276 82 8-4m-8 7 5-2.5m-5 10 8-4"/>
+      <path fill="url(#lines)" d="m236 74 57-28v81l-57 28z" opacity=".5" stroke="none"/>
+    </g>
+    <g stroke="#3a64b4" stroke-width="1.4">
+      <path fill="#d5e4ff" d="m73 78 72-35 73 35-72 36z"/>
+      <path fill="#9cbaf3" d="m145 43 73 35-72 36z"/>
+      <path fill="url(#lines)" stroke="none" d="m73 78 72-35 1 71z"/>
+      <path fill="#eef4ff" d="m73 78-21-25 72-35 21 25z"/>
+      <path fill="#f5f8ff" d="m145 43 23-25 73 35-23 25z"/>
+      <path fill="#f0f5ff" d="m73 78 73 36v66l-73-36z"/>
+      <path fill="#b9d1ff" d="m146 114 72-36v67l-72 35z"/>
+      <path fill="url(#lines)" stroke="none" d="m146 114 72-36v67l-72 35z" opacity=".5"/>
+      <path fill="#f9fbff" d="m73 78 73 36-26 20-73-36z"/>
+      <path fill="#dbe9ff" d="m146 114 72-36 26 20-72 36z"/>
+      <path d="m78 131 8 4m-8 0 14 7m-14-3 6 3" stroke-width="1"/>
+      <path d="m121 145-6 8m0-11 6 14m5-11v12m-3-10 3-3 3 6"/>
+    </g>
+    <g stroke="#305aa9" stroke-width="1.3">
+      <path fill="#fafcff" d="m183 132 50-25 51 25v39l-51 25-50-25z"/>
+      <path fill="#ccdeff" d="m233 157 51-25v39l-51 25z"/>
+      <path fill="#eaf2ff" d="m183 132 50-25 51 25-51 25z"/>
+      <path fill="#779fe9" d="m203 122 11-5.5 51 25v17l-11 5.5v-17z"/>
+      <path d="m254 147 11-5.5m-68.5-16.2 52 25.5" stroke-width=".75"/>
+      <path d="m239 183 14-7m-14 10 8-4"/>
+      <use href="#barcode" transform="matrix(1 .5 0 1 191 150)"/>
+    </g>
+    <g stroke="#88a8df" stroke-width="1">
+      <path d="M302 46h15m-15 81h15m-6-81v81m-3-78 6-6m-6 87 6-6M39 109l-12 6m38 31-12 6m-21-40 26 37m-29-36 6-2m20 39 6-2"/>
+    </g>
+  </g>
+</svg>
