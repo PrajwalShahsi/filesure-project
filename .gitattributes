@@ -1,0 +1,4 @@
+* text=auto eol=lf
+public/filings.json -text
+ai-chats/*.md -text
+*.png -text
