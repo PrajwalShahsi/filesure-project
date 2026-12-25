@@ -1,0 +1,113 @@
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  color: #14243e;
+  background: #f7f9fc;
+  --ink: #14243e;
+  --blue: #234fc3;
+  --muted: #556780;
+  --border: #dfe5ee;
+  --pale: #eff4fc;
+  --amber: #925406;
+  --loss: #b3343e;
+  --radius: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body,h1,h2,h3,h4,p { margin: 0; }
+
+h1,h2,h3,h4 { line-height: 1.25; text-wrap: pretty; }
+h1 { font-size: clamp(1.8rem, 3vw, 2.25rem); letter-spacing: -.045em; font-weight: 710; }
+h2 { font-size: 1.375rem; letter-spacing: -.035em; font-weight: 680; }
+h3 { font-size: 1.075rem; letter-spacing: -.015em; }
+h4,strong,b { font-weight: 630; }
+body,button { overflow-wrap: anywhere; }
+body:has(dialog[open]) { overflow: hidden; }
+button,a,summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button,summary { cursor:pointer; }
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  font-weight: 540;
+  font-size: .875rem;
+  line-height: 1.35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  border-radius: 8px;
+}
+:disabled { cursor: default; opacity: .5; }
+:focus-visible { outline: 3px solid #265bdb; outline-offset: 3px; }
+svg { flex-shrink: 0; }
+button svg,.metadata svg { width: 1.1rem; height: 1.1rem; stroke-width: 1.8; }
+.outline,.plain,.primary { min-height: 40px; padding: .6rem .95rem; }
+.outline { background: white; border: 1px solid #cfd8e6; box-shadow: 0 1px 2px #15274509; }
+.plain { color: #344864; }
+.outline:enabled:hover,.plain:enabled:hover { background: var(--pale); }
+.primary { background: var(--blue); color: white; }
+.primary:hover { background: #153eab; }
+.text-link { color: var(--blue); font-size: .875rem; font-weight: 600; text-decoration: none; }
+.text-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.wrap { width: min(1120px, 91%); margin-inline: auto; }
+.bar,.brand,.actions,.button-row,.section-heading,.dialog-heading { display:flex; align-items: center; }
+.button-row,.actions { gap: .65rem; }
+.button-row { flex-wrap: wrap; }
+.section-heading,.dialog-heading { justify-content: space-between; gap: .65rem; }
+.section-heading { margin-bottom: .75rem; min-height: 38px; }
+.site-head,.hero { background: white; border-bottom: 1px solid var(--border); }
+.bar { min-height: 58px; }
+.brand { font-weight: 780; font-size: 1.48rem; letter-spacing: -.048em; gap: 4px; }
+.brand img { margin-left: -3px; }
+.actions { margin-left: auto; }
+.empty { text-align: center; margin-top: 15vh; }
+.empty h1 { margin-block: 1rem; }
+.empty p { max-width: 520px; margin-inline: auto; color: var(--muted); }
+.empty .button-row { margin-top: 1.4rem; justify-content: center; }
+dialog {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  width: min(570px, 94vw);
+  max-width: none;
+  max-height: 88dvh;
+  border-radius: 16px;
+  color: var(--ink);
+  box-shadow: 0 14px 66px #081b3833;
+}
+dialog::backdrop { background: #0a1e4059; }
+.dialog-body { background: white; }
+.dialog-heading { position: sticky; top: 0; padding: 1rem 1.55rem; background: white; border-bottom: 1px solid var(--border); }
+.icon-button { width: 40px; height: 40px; border: 1px solid var(--border); }
+.icon-button:hover { background: var(--pale); }
+.dialog-content { padding: 1.5rem 1.55rem; }
+.dialog-content p,.notes p { color: var(--muted); margin: .4rem 0 .85rem; }
+.dialog-content > p:first-child { margin-top:0; }
+.dialog-content hr { border: none; margin: 1.5rem 0; border-top: 1px solid var(--border); }
+.notes { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--border); }
+.notes.selected { margin: 0 0 1rem; padding: 0 0 .4rem; border-top: 0; border-bottom: 1px solid var(--border); }
+.notes h3 { margin-bottom: 1rem; color: var(--blue); }
+.notes.review h3 { color: var(--amber); }
+.notes div + div { margin-top: 1.1rem; }
+@media (max-width: 680px) {
+  .wrap { width: calc(100% - 2.25rem); }
+  .bar { min-height: 54px; }
+  .brand { font-size: 1.3rem; gap: 1px; }
+  .brand img { width: 29px; }
+  .bar .outline { padding: .5rem .75rem; }
+  h1 { font-size: clamp(1.5rem, 6.8vw, 1.85rem); }
+  h2 { font-size: 1.18rem; }
+  .dialog-heading,.dialog-content { padding: 1rem; }
+  .section-heading { margin-bottom: .75rem; }
+}
