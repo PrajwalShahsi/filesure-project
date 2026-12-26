@@ -1,68 +1,61 @@
-# Design, styling and testing
+# FileSure · Supplemental design and testing review
 
-*Selected chat excerpts in chronological order. The screenshots show the live app during a later check.*
+[Open the shared chat](https://chatgpt.com/s/cx_6b2f8d535a9081919cd4f32f7971af08)
 
-## Choosing the style
+---
 
-> **Prajwal**
+## Sent by ChatGPT from another chat
+
+> This is a follow-up review of the finished FileSure project. An AI assistant prepared these questions at the applicant’s request. The original development conversation is separate.
 >
-> select the one that is best serach every where keep it clean, asthecic ,industrial grade and use te best design donot add too many colour gradient use asetetic colour pallete web surf for it
-
-**AI model**
-
-I’ve chosen a white report with navy text, blue charts and no gradients. […] Losses will sit below zero, and missing or questionable figures will have visible markers so colour alone never carries the meaning.
-
-![The live report shows revenue and profit on separate scales, with losses below zero.](https://github.com/user-attachments/assets/13202fbd-f39b-4cd2-9184-405b3a5f797d)
-
-## Reviewing the first layout
-
-*The three screenshots Prajwal shared here showed the “Company story” label, the filing count and sample badge, and the footer disclosure.*
-
-> **Prajwal**
+> 1. On a phone, how can a business owner quickly tell the difference between a loss, a missing year and a figure that needs checking? The report has separate revenue and profit charts with a shared year selection, an exact-rupee table and an expandable timeline. FY 2020–21 has no accounts but does have a board change. FY 2023–24 reports unusually low revenue of ₹8.91 lakh and profit of ₹0.77 lakh. What short wording would you use for each case?
 >
-> now u review it yourself as if ur the filesure interviewer, be completely unbiased and rate it out of 10. tell me what exactly can be improved in the design and storytelling before making any changes
-
-**AI model**
-
-The fictional-data disclosure and filing count remain available inside Source data.
-
-The existing colour palette is appropriate. I wouldn't replace it. I would improve spacing, reduce unnecessary header height, make the timeline accessible sooner and give the important financial figures more visual prominence.
-
-> **Prajwal**
+> 2. What would you keep or adjust in the styling? The page uses Inter, white chart cards, navy text #14243e, muted text #556780, blue #234fc3 for actions, amber #925406 for checks and red #b3343e for losses. Chart labels are .78rem. Suggest one practical readability improvement without adding colours or clutter.
 >
-> yes go ahead and make all the improvements u suggested, remove print report, keep the same colour palette and dont add anything unnecessary.
-
-**AI model**
-
-The 18 browser tests passed. A closer look at the 320-pixel screenshot showed that the FY 2023–24 warning wrapped beside the amount. I’ll tighten that layout and add a check that the amount and unit stay together on a narrow phone.
-
-<details>
-<summary>View the table on a 320-pixel screen</summary>
-
-![The current phone table displays exact rupee amounts and puts notes below the figures.](https://github.com/user-attachments/assets/f2c3af4d-f699-4ed8-a586-d4067b098c65)
-
-</details>
-
-## Testing the timeline link
-
-> **Prajwal**
+> 3. Which five checks would you prioritise before a demo? Include phone and keyboard use, empty or malformed input, long histories, duplicate filings and revised accounts. The sample has 19 rows including a duplicate of S1081. The revised FY 2021–22 accounts show ₹412.9 lakh revenue and ₹29.8 lakh profit. Give a concrete action and expected result for each check.
 >
-> now do one final review as if ur the filesure interviewer, check all the hidden test cases in the original json and tell me what is still missing to make it a 9.5/10 before publishing
+> Use only the details above. Keep the advice short and plain. This is a request for recommendations, not a test run. Please don’t open files, browse, change anything or share anything.
 
-**AI model**
+---
 
-I found a layout bug the existing tests missed. At 660–680 pixels wide, the illustration covers the “Year by year” link and blocks taps. I also confirmed that tapping “Revised” opens the notes far above the relevant explanation.
+## ChatGPT
 
-> **Prajwal**
->
-> test everything again and open it on localhost for my final review before publishing
+### 1. Make the difference clear on a phone
 
-**AI model**
+Use short labels beside the figures so colour alone never carries the meaning.
 
-All 45 tests passed, including the new checks for landscape taps, note links, conflicting IDs and crowded chart labels.
+- **Loss** — “Loss of ₹[amount]” in red.
+- **FY 2020–21** — “No accounts filed. Board change recorded.” Leave a gap in the charts instead of showing zero.
+- **FY 2023–24** — “Check figures — unusually low revenue of ₹8.91 lakh and profit of ₹0.77 lakh.” Use amber.
 
-### Live check at 660 × 390
+### 2. Styling
 
-| Before tapping “Year by year” | After tapping the link |
-| --- | --- |
-| ![The link sits below the illustration.](https://github.com/user-attachments/assets/5f4cf7f8-b148-491a-a0ab-155100418a26) | ![The timeline heading and the first two years are visible.](https://github.com/user-attachments/assets/33c5bab4-3fe5-4cc9-a6d1-bb8834d2c64e) |
+Keep Inter, the white cards and the existing colour palette. Increase chart labels from `.78rem` to `.875rem` (about 14px) for easier reading on phones.
+
+### 3. Five checks before the demo
+
+| Check | Action | Expected result |
+|---|---|---|
+| Phone and keyboard | Select a year on a phone, then navigate using Tab and Enter. | Both charts stay in sync, keyboard focus is visible and the timeline opens. |
+| Empty or malformed input | Load an empty file and one with invalid figures. | Clear messages appear without crashes or misleading zeros. |
+| Long histories | Load several decades of accounts. | Years remain accessible and labels do not overlap. |
+| Duplicate filings | Load the 19-row sample containing duplicate S1081. | S1081 counts once, with no double-counting. |
+| Revised accounts | Select FY 2021–22 and compare the charts with the table. | Both show the revised revenue of ₹412.9 lakh and profit of ₹29.8 lakh, with equivalent exact rupee amounts in the table. |
+
+---
+
+## Sent by ChatGPT from another chat
+
+> Two details to correct in the design and test advice. Missing accounts in this dataset don’t prove the company never filed them. Also, the app’s chart selection updates both charts, while the timeline has separate controls. What wording would avoid the unsupported claim, and how would you test the two interactions separately? Please include one check for whether larger labels actually fit at 320 px. Keep it short and use only the information here.
+
+---
+
+## ChatGPT
+
+**Missing accounts:** “No accounts available in this dataset. Board change recorded.”
+
+**Separate interaction checks**
+
+- **Charts:** Select a year by touch and keyboard. Both charts should update together, leaving the timeline unchanged.
+- **Timeline:** Use its own controls to expand and collapse FY 2020–21. The board change should appear when expanded, without changing the chart selection.
+- **Label fit:** At 320px wide, check both charts with `.875rem` labels. Ensure labels remain readable without overlap, clipping or horizontal page scrolling.
